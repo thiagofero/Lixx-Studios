@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lixx Studios</title>
+
+  <!-- Favicon personalizado -->
+  <link rel="icon" type="image/png" href="https://i.pinimg.com/736x/e4/87/9a/e4879ab9ee91fa6bf8317debd3c1ceb8.jpg" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://i.pinimg.com/originals/cb/10/99/cb109999e76292b5288868a61c043b90.gif') no-repeat center center/cover;
+      filter: blur(1px) brightness(0.5);
+      z-index: -1;
+    }
+
+    .overlay {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      text-align: center;
+      color: white;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      font-size: 2rem;
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .intro.fadeOut {
+      animation: fadeOut 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgb(255, 255, 255);
+      background: linear-gradient(270deg, #ffffff);
+      background-size: 1800% 1800%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      animation: gradientMove 10s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 24px;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 90%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .card img.profile {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+
+    .card .text {
+      text-align: left;
+    }
+
+    .card .text strong {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 1rem;
+    }
+
+    .badge-icon {
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+    }
+
+    .badge-icon-large {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+    }
+
+    .icons {
+      font-size: 2rem;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .icons a {
+      color: white;
+      text-decoration: none;
+      transition: transform 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icons a:hover {
+      transform: scale(1.2);
+    }
+
+    .views {
+      font-size: 1rem;
+      margin-top: 10px;
+      opacity: 0.85;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 0 5px rgba(0,0,0,0.7);
+    }
+
+    .views .eye-icon {
+      width: 18px;
+      height: auto;
+      filter: drop-shadow(0 0 2px rgba(0,0,0,0.8));
+      object-fit: contain;
+    }
+
+    .music-player {
+      border-radius: 12px;
+      margin-top: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      width: 90%;
+      max-width: 300px;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="intro" id="intro" onclick="enterSite()">Click para entrar</div>
+
+  <div class="overlay" id="mainContent">
+    <h1>🔰Lixx Studios🔰</h1>
+    <div class="subtitle">㊙︎ Administrator And Programmer ㊙︎</div>
+
+    <div class="card">
+      <img class="profile" src="https://i.pinimg.com/1200x/19/1a/88/191a88002c39f3c3c8d5d66dbcd6ef83.jpg" alt="Perfil" />
+      <div class="text">
+        <strong>⭐Lixx⭐ 
+          <img src="https://cdn3.emoji.gg/emojis/7203-crown-emoji-1.gif" alt="Staff" class="badge-icon" />
+          <img src="https://cdn3.emoji.gg/emojis/9985-python.png" alt="Badge 2" class="badge-icon" />
+          <img src="https://cdn3.emoji.gg/emojis/89875-staffverify.png" alt="Badge 3" class="badge-icon-large" />
+        </strong>
+        Developing to <em>LIXX STUDIOS</em><br />
+        <small>Listening: ▶︎Beated Boy⏸︎</small>
+        </strong>
+        <strong>││By: 🔰Lixx🔰││
+      </div>
+    </div>
+
+    <div class="icons">
+      <a href="https://www.instagram.com/lixxstudios22/" target="_blank" title="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://open.spotify.com/user/31a4di3qm6gypqgpqkgxdawqi33m" target="_blank" title="Spotify">
+        <i class="fab fa-spotify"></i>
+      </a>
+      <a href="https://steamcommunity.com/id/Lixx22/" target="_blank" title="Steam">
+        <i class="fab fa-steam"></i>
+      </a>
+      <a href="https://www.twitch.tv/thiagoferro22_" target="_blank" title="Twitch">
+        <i class="fab fa-twitch"></i>
+      </a>
+      <a href="https://discord.gg/cywr9M98" target="_blank" title="Discord">
+        <i class="fab fa-discord"></i>
+      </a>
+      <a href="https://whatsapp.com/channel/0029VbAb8Lu17EmoCgMrjJ3h" target="_blank" title="Whatsapp Canal">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+
+    <div class="views">
+      <img src="https://emoji.discadia.com/emojis/e927c8d4-bae2-4a67-8dee-186b97180d71.gif" alt="Kirby" class="Kirby-icon" />
+    </div>
+
+    <iframe class="music-player"
+      src="https://open.spotify.com/embed/track/7CDIflVNiKe9M6ijchPfJV?nd=1&dlsi=83b68b1cf969421d"
+      height="80"
+      frameborder="0"
+      allowtransparency="true"
+      allow="encrypted-media"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <script>
+    function enterSite() {
+      const intro = document.getElementById('intro');
+      intro.classList.add('fadeOut');
+      setTimeout(() => {
+        intro.style.display = 'none';
+        document.getElementById('mainContent').style.display = 'flex';
+      }, 500); // Cambiado a 500 ms para salida más rápida
+    }
+  </script>
+</body>
+</html>
